@@ -55,15 +55,113 @@
     .stack { display: flex; flex-direction: column; gap: 18px; }
     .card { background: var(--surface); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.9); }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-    .pill { font-size: 0.7rem; font-weight: 900; padding: 5px 11px; border-radius: 999px; text-transform: uppercase; }
+    .pill { font-size: 0.7rem; font-weight: 900; padding: 5px 11px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
     .pill-blue { background: #dbeafe; color: #1e40af; }
     .pill-amber { background: #fef3c7; color: #92400e; }
     .pill-purple { background: #ede9fe; color: #5b21b6; }
     .pill-teal { background: #ccfbf1; color: #115e59; }
 
-    .potm-card { background: linear-gradient(135deg, #161124 0%, #2b1b3f 58%, #152544 100%); color: #fff; padding: 24px; border: 2px solid rgba(251, 191, 36, 0.55); }
-    .potm-card.pts { background: linear-gradient(135deg, #061833 0%, #0f3873 60%, #1c194a 100%); border-color: rgba(56, 189, 248, 0.6); }
-    .potm-name { font-size: 1.75rem; font-weight: 900; margin-top: 10px; }
+    /* Tarjetas Mejor del Mes rediseñadas */
+    .potm-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1026 0%, #3b1d4a 52%, #18233f 100%);
+      color: #fff;
+      padding: 26px 24px;
+      border: 2px solid rgba(251, 191, 36, 0.7);
+      box-shadow: 0 18px 38px -10px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255,255,255,0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .potm-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 44px -10px rgba(245, 158, 11, 0.45);
+    }
+    .potm-card.pts {
+      background: linear-gradient(135deg, #041630 0%, #0d3b7a 54%, #1e1b4b 100%);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 18px 38px -10px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255,255,255,0.18);
+    }
+    .potm-card.pts:hover {
+      box-shadow: 0 24px 44px -10px rgba(56, 189, 248, 0.48);
+    }
+    .potm-card::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 220%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .potm-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%);
+      transform: translateX(-100%);
+      animation: potmShine 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes potmShine {
+      0%, 70% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .potm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .potm-badge {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(251, 191, 36, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
+    .potm-card.pts .potm-badge {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .potm-icon {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+      animation: floatIcon 2.8s ease-in-out infinite;
+    }
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .potm-name {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-top: 12px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .potm-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.1);
+      color: #fde68a;
+      position: relative;
+      z-index: 1;
+    }
+    .potm-card.pts .potm-stat { color: #7dd3fc; }
 
     .zone-featured { border: 3px solid var(--electric); background: linear-gradient(180deg, #dbeafe 0%, #fff 28%); padding: 22px; }
     .z-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 15px; background: #f8fafc; border: 1.5px solid #cbd5e1; margin-bottom: 9px; }
@@ -124,6 +222,17 @@
     .btn-primary { border: none; background: #2563eb; color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .btn-orange-full { width: 100%; border: none; background: #ff5a1f; color: #fff; padding: 13px 18px; border-radius: 12px; font-size: 0.98rem; font-weight: 900; cursor: pointer; }
     .btn-secondary { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 10px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .forgot-link {
+      display: block;
+      margin: 12px auto 0;
+      border: none;
+      background: transparent;
+      color: #2563eb;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+    }
     .privacy-note { background: #f8fafc; border-radius: 12px; padding: 10px 12px; font-size: 0.78rem; color: #64748b; line-height: 1.45; margin-bottom: 12px; }
     .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #334155; font-weight: 700; margin-bottom: 14px; cursor: pointer; }
     .check-row input { width: auto; margin-top: 2px; }
@@ -164,11 +273,7 @@
       position: relative;
       z-index: 2;
     }
-    .winner-trophy {
-      font-size: 4.5rem;
-      display: inline-block;
-      animation: trophyBounce 1s ease infinite;
-    }
+    .winner-trophy { font-size: 4.5rem; display: inline-block; animation: trophyBounce 1s ease infinite; }
     .winner-title { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; color: #fde047; text-transform: uppercase; margin-top: 8px; }
     .winner-name { font-size: 2rem; font-weight: 900; margin-top: 6px; line-height: 1.15; }
     .winner-delta {
@@ -240,14 +345,20 @@
       <div class="stack">
         <div class="grid grid-dual">
           <div class="card potm-card pts">
-            <span class="pill pill-blue">⚔️ Mejor del Mes · Partidos</span>
+            <div class="potm-top">
+              <span class="potm-badge">⚔️ Mejor del Mes · Partidos</span>
+              <span class="potm-icon">🏆</span>
+            </div>
             <div class="potm-name" id="matchPotmName">Sin jugadores</div>
-            <div id="matchPotmStat" style="color:#7dd3fc; font-weight:800; margin-top:4px;">—</div>
+            <div class="potm-stat" id="matchPotmStat">—</div>
           </div>
           <div class="card potm-card">
-            <span class="pill pill-amber">👑 Mejor del Mes · Club / Racha</span>
+            <div class="potm-top">
+              <span class="potm-badge">👑 Mejor del Mes · Club / Racha</span>
+              <span class="potm-icon">👑</span>
+            </div>
             <div class="potm-name" id="clubPotmName">Sin jugadores</div>
-            <div id="clubPotmStat" style="color:#fde68a; font-weight:800; margin-top:4px;">—</div>
+            <div class="potm-stat" id="clubPotmStat">—</div>
           </div>
         </div>
 
@@ -405,6 +516,7 @@
       <div class="field"><label>Correo electrónico</label><input type="email" id="loginEmail" placeholder="tuemail@gmail.com" /></div>
       <div class="field"><label>Contraseña</label><input type="password" id="loginPass" placeholder="••••••••" /></div>
       <button class="btn-orange-full" id="btnLogin">Entrar</button>
+      <button type="button" class="forgot-link" id="btnForgotPass">¿Te olvidaste la contraseña?</button>
     </div>
   </div>
 
@@ -425,7 +537,7 @@
           <option value="4ta">4ta</option><option value="3ra">3ra</option><option value="2da">2da</option><option value="1ra">1ra</option>
         </select>
       </div>
-      <div class="privacy-note">🔒 Tus datos se guardan en Firebase Authentication y Firestore.</div>
+      <div class="privacy-note">🔒 Tus datos se guardan en Firebase Authentication y Firestore. Al registrarte te enviamos un correo de bienvenida.</div>
       <label class="check-row"><input type="checkbox" id="regReminders" checked /><span>Recordatorios por mail</span></label>
       <button class="btn-orange-full" id="btnRegister">Registrarme</button>
     </div>
@@ -471,6 +583,8 @@
       onAuthStateChanged,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      sendEmailVerification,
       signOut
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
@@ -495,6 +609,15 @@
       "l1LeWz8gKQV4tX0Ty70Rcs0Xxc72"
     ];
 
+    // OPCIONAL: Si querés enviar mails de bienvenida personalizados desde tu Gmail usando EmailJS
+    // Creá cuenta gratis en emailjs.com y completá estos 3 datos:
+    const EMAILJS_CONFIG = {
+      enabled: false,
+      serviceId: "TU_SERVICE_ID",
+      templateId: "TU_TEMPLATE_ID",
+      publicKey: "TU_PUBLIC_KEY"
+    };
+
     const PTS_BRACKETS = [
       { label: "750 o más", min: 750, highWin: 1, lowWin: 28 },
       { label: "de 500 a 749", min: 500, highWin: 2, lowWin: 26 },
@@ -510,6 +633,7 @@
 
     const app = initializeApp(FIREBASE_CONFIG);
     const auth = getAuth(app);
+    auth.languageCode = "es";
     const db = getFirestore(app);
 
     let state = {
@@ -536,7 +660,29 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+      el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    async function sendWelcomeEmail(name, email) {
+      if (!EMAILJS_CONFIG.enabled) return;
+      try {
+        await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: EMAILJS_CONFIG.serviceId,
+            template_id: EMAILJS_CONFIG.templateId,
+            user_id: EMAILJS_CONFIG.publicKey,
+            template_params: {
+              to_name: name,
+              to_email: email,
+              club_name: "Club Tenis de Mesa"
+            }
+          })
+        });
+      } catch (err) {
+        console.warn("No se pudo enviar mail de bienvenida via EmailJS:", err);
+      }
     }
 
     const clubPts = p => Math.max(0, (p.visits || 0) * 4 + (p.attitude || 0) * 3 + (p.streak || 0) * 1 - (p.misses || 0) * 2);
@@ -673,9 +819,9 @@
       const cTop = sortedClub(), mTop = sortedMatch();
       if (mTop.length) {
         document.getElementById("matchPotmName").textContent = mTop[0].name;
-        document.getElementById("matchPotmStat").textContent = `${mTop[0].matchPts} pts · ${mTop[0].played || 0} PJ`;
+        document.getElementById("matchPotmStat").textContent = `⚡ ${mTop[0].matchPts} pts · ${mTop[0].played || 0} PJ`;
         document.getElementById("clubPotmName").textContent = cTop[0].name;
-        document.getElementById("clubPotmStat").textContent = `${clubPts(cTop[0])} pts · 🔥 ${cTop[0].streak || 0} días`;
+        document.getElementById("clubPotmStat").textContent = `🔥 ${clubPts(cTop[0])} pts · Racha ${cTop[0].streak || 0} días`;
       } else {
         document.getElementById("matchPotmName").textContent = "Sin jugadores";
         document.getElementById("matchPotmStat").textContent = "Registrá el primer perfil";
@@ -847,14 +993,12 @@
           played: (lose.played || 0) + 1
         });
 
-        // Saca a los dos jugadores y limpia contraseñas
         m1.value = "";
         m2.value = "";
         passEl1.value = "";
         passEl2.value = "";
         updateMatchPreview();
 
-        // Muestra la animación de ganador
         showWinnerAnimation(win.name, lose.name, delta);
       } catch (err) {
         toast("Error al validar las contraseñas");
@@ -912,6 +1056,18 @@
       }
     });
 
+    // ¿Te olvidaste la contraseña?
+    document.getElementById("btnForgotPass").addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      if (!email) return toast("Escribí tu correo arriba y tocá de nuevo");
+      try {
+        await sendPasswordResetEmail(auth, email);
+        toast("📩 Te enviamos un mail para restablecer tu contraseña (revisá spam)");
+      } catch (err) {
+        toast("No se pudo enviar el mail (verificá el correo)");
+      }
+    });
+
     document.getElementById("btnRegister").addEventListener("click", async () => {
       const fn = document.getElementById("regFirstName").value.trim();
       const ln = document.getElementById("regLastName").value.trim();
@@ -938,8 +1094,14 @@
           goesTourney: false,
           goals: ""
         });
+
+        // Envía correo de verificación/bienvenida de Firebase
+        try { await sendEmailVerification(cred.user); } catch {}
+        // Envía correo personalizado de bienvenida desde tu Gmail (si activás EmailJS)
+        await sendWelcomeEmail(fn, email);
+
         document.getElementById("registerModal").classList.remove("open");
-        toast(`Hola, ${fn} · UID: ${uid}`);
+        toast(`¡Bienvenido, ${fn}! Revisá tu correo 📩`);
       } catch (err) {
         toast("No se pudo registrar (revisá correo/clave)");
       }

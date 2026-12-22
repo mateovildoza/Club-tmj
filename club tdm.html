@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Club Tenis de Mesa — Firebase Ready</title>
+  <title>Club Tenis de Mesa — Junín</title>
   <style>
     :root {
       --electric: #2563eb;
@@ -112,10 +112,11 @@
     .match-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr auto 1fr; align-items: center; } }
     .player-auth { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; text-align: center; }
-    .player-auth select { width: 100%; margin-top: 8px; padding: 9px; border-radius: 10px; border: none; font-weight: 800; text-align: center; }
+    .player-auth select, .player-auth input { width: 100%; margin-top: 8px; padding: 9px; border-radius: 10px; border: none; font-weight: 800; text-align: center; }
     .winner-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
     .btn-win { border: none; padding: 13px; border-radius: 14px; font-weight: 900; cursor: pointer; background: #10b981; color: #fff; }
     .btn-win.p2 { background: #f59e0b; color: #422006; }
+    .btn-win:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; font-weight: 800; color: #1e293b; margin-bottom: 5px; }
@@ -134,6 +135,84 @@
 
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px); background: #071426; color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; opacity: 0; transition: all 0.25s ease; z-index: 300; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Animación de ganador */
+    .winner-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 16, 34, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 500;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .winner-overlay.open { display: grid; animation: fadeInOverlay 0.25s ease-out; }
+    .winner-card {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 60%, #0f172a 100%);
+      border: 3px solid #fde047;
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform: scale(0.7);
+      animation: popInWinner 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      position: relative;
+      z-index: 2;
+    }
+    .winner-trophy {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: trophyBounce 1s ease infinite;
+    }
+    .winner-title { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; color: #fde047; text-transform: uppercase; margin-top: 8px; }
+    .winner-name { font-size: 2rem; font-weight: 900; margin-top: 6px; line-height: 1.15; }
+    .winner-delta {
+      display: inline-block;
+      margin-top: 14px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1.5px solid #34d399;
+      color: #6ee7b7;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+    .winner-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 10px; font-weight: 600; }
+    .winner-close {
+      margin-top: 22px;
+      border: none;
+      background: #fde047;
+      color: #0f172a;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      opacity: 0.95;
+      z-index: 1;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popInWinner { to { transform: scale(1); } }
+    @keyframes trophyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.08); }
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(108vh) rotate(720deg); opacity: 0.85; }
+    }
   </style>
 </head>
 <body>
@@ -178,7 +257,7 @@
               <div class="card-head">
                 <div>
                   <h3>📍 Tu Zona (Ranking de Club)</h3>
-                  <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">Arranca vacío hasta que se registren jugadores</div>
+                  <div style="font-size:0.78rem; color:var(--muted); font-weight:700;">Ranking en vivo desde Firebase</div>
                 </div>
               </div>
               <div id="zoneList"></div>
@@ -263,17 +342,18 @@
     <section class="view" id="view-jugar">
       <div class="match-box">
         <strong style="font-size:1.08rem;">🏓 Cargar Partido</strong>
+        <p style="font-size:0.78rem; color:#93c5fd; margin-top:4px; font-weight:600;">Ambos jugadores deben ingresar la contraseña de su cuenta para validar el resultado.</p>
         <div class="match-grid" style="margin-top:14px;">
           <div class="player-auth">
             <div style="font-size:0.72rem; color:#93c5fd; font-weight:800;">JUGADOR 1</div>
             <select id="mP1"></select>
-            <input type="password" id="mPass1" placeholder="Contraseña Jugador 1" style="width:100%; margin-top:8px; padding:9px; border-radius:10px; border:none; font-weight:700; text-align:center;" />
+            <input type="password" id="mPass1" placeholder="Contraseña Jugador 1" />
           </div>
           <div style="text-align:center; font-weight:900; color:#64748b;">VS</div>
           <div class="player-auth">
             <div style="font-size:0.72rem; color:#fde047; font-weight:800;">JUGADOR 2</div>
             <select id="mP2"></select>
-            <input type="password" id="mPass2" placeholder="Contraseña Jugador 2" style="width:100%; margin-top:8px; padding:9px; border-radius:10px; border:none; font-weight:700; text-align:center;" />
+            <input type="password" id="mPass2" placeholder="Contraseña Jugador 2" />
           </div>
         </div>
         <div id="matchPreview" style="margin-top:12px; font-size:0.84rem; font-weight:800; color:#bae6fd; text-align:center;"></div>
@@ -289,7 +369,7 @@
         <div class="card-head">
           <div>
             <h3>🛠️ Admin · Lista Diaria</h3>
-            <div style="font-size:0.78rem; color:var(--muted); font-weight:700;" id="adminDayInfo">Sin jugadores registrados aún</div>
+            <div style="font-size:0.78rem; color:var(--muted); font-weight:700;" id="adminDayInfo">Panel exclusivo de administradores</div>
           </div>
           <span class="pill pill-blue" id="adminCountBadge">0 Jugadores</span>
         </div>
@@ -337,7 +417,7 @@
       <div class="field"><label>Nombre</label><input type="text" id="regFirstName" /></div>
       <div class="field"><label>Apellido</label><input type="text" id="regLastName" /></div>
       <div class="field"><label>Correo electrónico</label><input type="email" id="regEmail" /></div>
-      <div class="field"><label>Contraseña</label><input type="password" id="regPass" /></div>
+      <div class="field"><label>Contraseña (mínimo 6 caracteres)</label><input type="password" id="regPass" /></div>
       <div class="field">
         <label>Categoría</label>
         <select id="regCategory">
@@ -370,6 +450,18 @@
     </div>
   </div>
 
+  <!-- ANIMACIÓN GANADOR -->
+  <div class="winner-overlay" id="winnerOverlay">
+    <div class="winner-card">
+      <div class="winner-trophy">🏆</div>
+      <div class="winner-title">Ganador del Partido</div>
+      <div class="winner-name" id="winnerOverlayName">Jugador</div>
+      <div class="winner-delta" id="winnerOverlayDelta">+10 pts</div>
+      <div class="winner-sub" id="winnerOverlaySub"></div>
+      <button class="winner-close" id="winnerOverlayClose">Listo</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script type="module">
@@ -390,7 +482,6 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Pegá acá el firebaseConfig de tu proyecto club-tmj
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDXtBcwXS2YxoWDeP8DaoNB4JVxw1qI5ds",
       authDomain: "club-tmj.firebaseapp.com",
@@ -400,10 +491,8 @@
       appId: "1:972585712470:web:905a4d005bb541d5a6b4f7"
     };
 
-    // Agregá tu UID y el UID de tu compañero cuando se registre
     const ADMIN_UIDS = [
-      "l1LeWz8gKQV4tX0Ty70Rcs0Xxc72",
-      "UID_DEL_OTRO_AQUI"
+      "l1LeWz8gKQV4tX0Ty70Rcs0Xxc72"
     ];
 
     const PTS_BRACKETS = [
@@ -492,6 +581,31 @@
       );
       await setDoc(doc(db, "club", "main"), { days }, { merge: true });
     }
+
+    function showWinnerAnimation(winnerName, loserName, delta) {
+      const overlay = document.getElementById("winnerOverlay");
+      document.getElementById("winnerOverlayName").textContent = winnerName;
+      document.getElementById("winnerOverlayDelta").textContent = `+${delta} pts`;
+      document.getElementById("winnerOverlaySub").textContent = `Venció a ${loserName} (-${delta} pts)`;
+      overlay.querySelectorAll(".confetti-piece").forEach(el => el.remove());
+
+      const colors = ["#fde047", "#ff5a1f", "#38bdf8", "#34d399", "#f472b6", "#ffffff"];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        overlay.appendChild(piece);
+      }
+
+      overlay.classList.add("open");
+    }
+
+    document.getElementById("winnerOverlayClose").addEventListener("click", () => {
+      document.getElementById("winnerOverlay").classList.remove("open");
+    });
 
     function renderAuthBar() {
       const bar = document.getElementById("authBar");
@@ -597,9 +711,13 @@
       document.getElementById("ptsTableBody").innerHTML = PTS_BRACKETS.map(b => `<tr><td>${b.label}</td><td>+${b.highWin} / -${b.highWin}</td><td>+${b.lowWin} / -${b.lowWin}</td></tr>`).join("");
 
       const m1 = document.getElementById("mP1"), m2 = document.getElementById("mP2");
+      const prev1 = m1.value, prev2 = m2.value;
+      const baseOpt = `<option value="">Elegir jugador...</option>`;
       const opts = state.players.map(p => `<option value="${p.id}">${p.name} (${p.matchPts})</option>`).join("");
-      m1.innerHTML = opts || `<option value="">Sin jugadores</option>`;
-      m2.innerHTML = opts || `<option value="">Sin jugadores</option>`;
+      m1.innerHTML = baseOpt + opts;
+      m2.innerHTML = baseOpt + opts;
+      if (state.players.some(p => p.id === prev1)) m1.value = prev1;
+      if (state.players.some(p => p.id === prev2)) m2.value = prev2;
       updateMatchPreview();
 
       const wrap = document.getElementById("adminList");
@@ -658,23 +776,92 @@
       const p1 = state.players.find(p => p.id === document.getElementById("mP1").value);
       const p2 = state.players.find(p => p.id === document.getElementById("mP2").value);
       if (!p1 || !p2 || p1.id === p2.id) {
-        document.getElementById("matchPreview").textContent = state.players.length < 2 ? "Necesitás al menos 2 jugadores registrados" : "Elegí 2 jugadores distintos";
+        document.getElementById("matchPreview").textContent = state.players.length < 2
+          ? "Necesitás al menos 2 jugadores registrados"
+          : "Elegí 2 jugadores distintos";
         return;
       }
       const d1 = getMatchDelta(p1.matchPts, p2.matchPts), d2 = getMatchDelta(p2.matchPts, p1.matchPts);
       document.getElementById("matchPreview").textContent = `Si gana ${p1.name}: +${d1}/-${d1} · Si gana ${p2.name}: +${d2}/-${d2}`;
     }
 
+    async function verifyPlayerPassword(email, password) {
+      if (!email || !password) return false;
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_CONFIG.apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,
+            password,
+            returnSecureToken: true
+          })
+        }
+      );
+      return res.ok;
+    }
+
     async function registerMatch(winnerIsP1) {
       if (!state.authUser) return toast("Iniciá sesión para cargar un partido");
-      const p1 = state.players.find(p => p.id === document.getElementById("mP1").value);
-      const p2 = state.players.find(p => p.id === document.getElementById("mP2").value);
+
+      const m1 = document.getElementById("mP1");
+      const m2 = document.getElementById("mP2");
+      const passEl1 = document.getElementById("mPass1");
+      const passEl2 = document.getElementById("mPass2");
+
+      const p1 = state.players.find(p => p.id === m1.value);
+      const p2 = state.players.find(p => p.id === m2.value);
+      const pass1 = passEl1.value;
+      const pass2 = passEl2.value;
+
       if (!p1 || !p2 || p1.id === p2.id) return toast("Elegí 2 jugadores distintos");
-      const win = winnerIsP1 ? p1 : p2, lose = winnerIsP1 ? p2 : p1;
-      const delta = getMatchDelta(win.matchPts, lose.matchPts);
-      await updateDoc(doc(db, "players", win.id), { matchPts: win.matchPts + delta, played: (win.played || 0) + 1 });
-      await updateDoc(doc(db, "players", lose.id), { matchPts: Math.max(0, lose.matchPts - delta), played: (lose.played || 0) + 1 });
-      toast(`⚔️ ${win.name} +${delta}`);
+      if (!pass1 || !pass2) return toast("Ingresá la contraseña de ambos jugadores");
+
+      const winBtn = document.getElementById("winP1");
+      const loseBtn = document.getElementById("winP2");
+      winBtn.disabled = true;
+      loseBtn.disabled = true;
+
+      try {
+        const [ok1, ok2] = await Promise.all([
+          verifyPlayerPassword(p1.email, pass1),
+          verifyPlayerPassword(p2.email, pass2)
+        ]);
+
+        if (!ok1 || !ok2) {
+          toast("Contraseña incorrecta en Jugador 1 o Jugador 2");
+          return;
+        }
+
+        const win = winnerIsP1 ? p1 : p2;
+        const lose = winnerIsP1 ? p2 : p1;
+        const delta = getMatchDelta(win.matchPts, lose.matchPts);
+
+        await updateDoc(doc(db, "players", win.id), {
+          matchPts: win.matchPts + delta,
+          played: (win.played || 0) + 1
+        });
+        await updateDoc(doc(db, "players", lose.id), {
+          matchPts: Math.max(0, lose.matchPts - delta),
+          played: (lose.played || 0) + 1
+        });
+
+        // Saca a los dos jugadores y limpia contraseñas
+        m1.value = "";
+        m2.value = "";
+        passEl1.value = "";
+        passEl2.value = "";
+        updateMatchPreview();
+
+        // Muestra la animación de ganador
+        showWinnerAnimation(win.name, lose.name, delta);
+      } catch (err) {
+        toast("Error al validar las contraseñas");
+      } finally {
+        winBtn.disabled = false;
+        loseBtn.disabled = false;
+      }
     }
 
     function openProfile(id) {

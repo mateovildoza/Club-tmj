@@ -23,6 +23,15 @@
       min-height: 100vh;
       padding-bottom: 64px;
       background: #e2e8f0;
+      transition: background 0.6s ease;
+    }
+    body.hof-mode {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(251, 191, 36, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.14), transparent 50%),
+        #030712;
+      color: #f8fafc;
     }
     .arena-header {
       background: linear-gradient(155deg, #041022 0%, #0d3369 55%, #0a254d 100%);
@@ -31,6 +40,12 @@
       border-bottom-left-radius: 34px;
       border-bottom-right-radius: 34px;
       box-shadow: 0 18px 40px rgba(4, 16, 34, 0.35);
+      transition: background 0.55s ease, box-shadow 0.55s ease;
+    }
+    body.hof-mode .arena-header {
+      background: linear-gradient(155deg, #02040a 0%, #0f172a 50%, #1c1026 100%);
+      box-shadow: 0 18px 50px rgba(251, 191, 36, 0.18);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.35);
     }
     .container { max-width: 1080px; margin: 0 auto; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; width: 100%; }
@@ -44,9 +59,64 @@
     .nav-btn.active { background: #fff; color: #071b38; }
     .nav-btn.hidden-admin { display: none; }
 
+    /* Transición épica al abrir Salón de la Fama */
+    .hof-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, rgba(251, 191, 36, 0.35) 0%, rgba(3, 7, 18, 0.96) 55%, #02040a 100%);
+      opacity: 0;
+    }
+    .hof-transition.playing {
+      animation: hofCurtain 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hof-transition-emblem {
+      text-align: center;
+      color: #fde047;
+      transform: scale(0.75);
+      opacity: 0;
+    }
+    .hof-transition.playing .hof-transition-emblem {
+      animation: hofEmblemPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hof-transition-emblem .icon {
+      font-size: 3.8rem;
+      filter: drop-shadow(0 0 28px rgba(251, 191, 36, 0.9));
+    }
+    .hof-transition-emblem .label {
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 950;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.7);
+    }
+    @keyframes hofCurtain {
+      0% { opacity: 0; }
+      28% { opacity: 1; }
+      65% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes hofEmblemPop {
+      0% { transform: scale(0.65); opacity: 0; }
+      32% { transform: scale(1.08); opacity: 1; }
+      68% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
     main { padding: 0 16px; margin-top: -32px; position: relative; z-index: 3; }
     .view { display: none; }
     .view.active { display: block; }
+    #view-fama.active { animation: hofReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes hofReveal {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); filter: blur(6px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
     .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 860px) {
       .grid-main { grid-template-columns: 1.2fr 0.8fr; align-items: start; }
@@ -189,14 +259,14 @@
     /* Salón de la Fama épico */
     .hof-hero {
       background:
-        radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.25), transparent 45%),
-        radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.25), transparent 45%),
+        radial-gradient(circle at 20% 0%, rgba(251, 191, 36, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.26), transparent 45%),
         linear-gradient(160deg, #060b18 0%, #111d3a 55%, #070d1d 100%);
       color: #fff;
       border-radius: 28px;
-      padding: 28px 24px;
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.65);
+      padding: 32px 24px;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 28px 70px -14px rgba(0, 0, 0, 0.75), inset 0 0 40px rgba(251, 191, 36, 0.08);
     }
     .hof-title-wrap { text-align: center; margin-bottom: 24px; }
     .hof-kicker {
@@ -212,9 +282,9 @@
       border: 1px solid rgba(251, 191, 36, 0.45);
       margin-bottom: 10px;
     }
-    .hof-title { font-size: 2rem; font-weight: 950; letter-spacing: -0.02em; }
-    .hof-sub { color: #94a3b8; font-size: 0.88rem; margin-top: 6px; font-weight: 600; }
-    .hof-timeline { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .hof-title { font-size: 2.15rem; font-weight: 950; letter-spacing: -0.02em; text-shadow: 0 4px 24px rgba(251, 191, 36, 0.3); }
+    .hof-sub { color: #cbd5e1; font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
+    .hof-timeline { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; }
     .hof-season-card {
       background: rgba(255,255,255,0.06);
       border: 1px solid rgba(255,255,255,0.13);
@@ -228,8 +298,8 @@
     }
     .hof-season-card.upcoming {
       border-style: dashed;
-      border-color: rgba(148, 163, 184, 0.45);
-      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(15, 23, 42, 0.65);
     }
     .hof-month-badge {
       font-size: 0.76rem;
@@ -276,7 +346,7 @@
     .score-table-wrap { overflow-x: auto; margin-top: 28px; border-radius: 16px; border: 1px solid #cbd5e1; }
     table.pts-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: #fff; }
     table.pts-table th { background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%); color: #fff; padding: 9px; text-align: center; font-weight: 800; }
-    table.pts-table td { padding: 8px 10px; border-top: 1px solid #e2e8f0; text-align: center; font-weight: 700; }
+    table.pts-table td { padding: 8px 10px; border-top: 1px solid #e2e8f0; text-align: center; font-weight: 700; color: #0f172a; }
 
     .admin-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
     .admin-coach-box { background: #f0fdfa; border-color: #99f6e4; }
@@ -321,7 +391,7 @@
 
     .modal-bg { position: fixed; inset: 0; background: rgba(6,22,45,0.68); display: none; place-items: center; padding: 18px; z-index: 250; }
     .modal-bg.open { display: grid; }
-    .modal-card { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 24px; padding: 26px; }
+    .modal-card { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 24px; padding: 26px; color: #0f172a; }
     .modal-card.wide { max-width: 680px; }
 
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px); background: #071426; color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; opacity: 0; transition: all 0.25s ease; z-index: 300; }
@@ -358,6 +428,13 @@
   </style>
 </head>
 <body>
+
+  <div class="hof-transition" id="hofTransition">
+    <div class="hof-transition-emblem">
+      <div class="icon">🏛️</div>
+      <div class="label">Salón de la Fama</div>
+    </div>
+  </div>
 
   <header class="arena-header">
     <div class="topbar">
@@ -532,14 +609,14 @@
         <div class="hof-title-wrap">
           <div class="hof-kicker">✨ Leyendas del Club · Junín</div>
           <h2 class="hof-title">🏛️ Salón de la Fama</h2>
-          <p class="hof-sub" id="hofSubtitle">Últimos campeones mensuales y cronología oficial</p>
+          <p class="hof-sub" id="hofSubtitle">Últimos campeones mensuales</p>
         </div>
 
         <div class="grid grid-dual" id="hofLatestCards"></div>
 
         <div class="hof-timeline">
-          <div style="font-size:0.9rem; font-weight:900; color:#bae6fd; letter-spacing:0.04em; text-transform:uppercase;">
-            📅 Cronología Mensual
+          <div style="font-size:0.9rem; font-weight:900; color:#fde047; letter-spacing:0.06em; text-transform:uppercase;">
+            🏆 Últimos Meses
           </div>
           <div id="monthlyHistoryList"></div>
         </div>
@@ -789,13 +866,32 @@
       return winnerPts >= loserPts ? row.highWin : row.lowWin;
     }
 
+    function playHofTransition() {
+      const curtain = document.getElementById("hofTransition");
+      curtain.classList.remove("playing");
+      void curtain.offsetWidth;
+      curtain.classList.add("playing");
+    }
+
     function switchView(viewName) {
       if (viewName === "admin" && !isAdmin()) {
         toast("Acceso restringido a administradores");
         viewName = "club";
       }
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
-      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
+
+      const wasFama = document.getElementById("view-fama").classList.contains("active");
+      const applySwitch = () => {
+        document.body.classList.toggle("hof-mode", viewName === "fama");
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
+      };
+
+      if (viewName === "fama" && !wasFama) {
+        playHofTransition();
+        setTimeout(applySwitch, 280);
+      } else {
+        applySwitch();
+      }
     }
 
     async function saveClubMeta(partial) {
@@ -891,7 +987,7 @@
           </div>
         `;
       } else {
-        subEl.textContent = "Diciembre 2026 no se guarda en el Salón · Arranca la lista desde Enero 2027";
+        subEl.textContent = "Los campeones de cada mes quedarán inmortalizados acá";
         latestEl.innerHTML = `
           <div class="card potm-card pts">
             <div class="potm-top">

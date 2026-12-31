@@ -422,6 +422,17 @@
           <div class="rhythm-bars" id="rhythmBars"></div>
           <div class="attendees-panel" id="attendeesPanel"></div>
         </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>📜 Historial · Mejores de cada Mes</h3>
+              <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">Salón de la Fama mensual del club</div>
+            </div>
+            <span class="pill pill-amber">Salón de la Fama</span>
+          </div>
+          <div id="monthlyHistoryList"></div>
+        </div>
       </div>
     </section>
 
@@ -607,16 +618,22 @@
 
     const ADMIN_UIDS = [
       "l1LeWz8gKQV4tX0Ty70Rcs0Xxc72"
+      "bW1m5qWkjUNlv4TDUUiD1EZeGBD2"
     ];
 
-    // OPCIONAL: Si querés enviar mails de bienvenida personalizados desde tu Gmail usando EmailJS
-    // Creá cuenta gratis en emailjs.com y completá estos 3 datos:
+    // OPCIONAL: Mail de bienvenida personalizado desde tu Gmail con EmailJS
     const EMAILJS_CONFIG = {
       enabled: false,
       serviceId: "TU_SERVICE_ID",
       templateId: "TU_TEMPLATE_ID",
       publicKey: "TU_PUBLIC_KEY"
     };
+
+    // Configuración de cierre mensual automático
+    const AUTO_MONTH_RESET_FROM = "2027-01";
+    // false = mañana 1° de enero reinicia para 2027 SIN guardar lo de hoy (31/12) en el Salón de la Fama.
+    // Cambialo a true a partir de febrero 2027 si querés que se archiven los ganadores cada mes.
+    const SAVE_PREVIOUS_MONTH_TO_HALL = false;
 
     const PTS_BRACKETS = [
       { label: "750 o más", min: 750, highWin: 1, lowWin: 28 },
@@ -641,6 +658,9 @@
       selectedDayIdx: 0,
       nextTourneyGlobal: "",
       coachNote: "",
+      currentMonth: "",
+      lastResetDate: "",
+      history: [],
       days: [
         { label: "Lunes", attendees: [] },
         { label: "Miércoles", attendees: [] },
@@ -661,6 +681,21 @@
       el.classList.add("show");
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getMonthKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function getDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatMonthLabel(monthKey) {
+      const [y, m] = (monthKey || "").split("-");
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const idx = Number(m) - 1;
+      return meses[idx] ? `${meses[idx]} ${y}` : monthKey;
     }
 
     async function sendWelcomeEmail(name, email) {
@@ -726,6 +761,110 @@
           : d
       );
       await setDoc(doc(db, "club", "main"), { days }, { merge: true });
+    }
+
+    async function checkAutoResets() {
+      if (!isAdmin() || !state.players.length) return;
+
+      const now = new Date();
+      const thisMonth = getMonthKey(now);
+      const todayKey = getDateKey(now);
+      const dayOfWeek = now.getDay(); // 1=Lun, 3=Mié, 5=Vie
+
+      // 1) Inicializa el mes actual sin borrar nada (hoy jueves 31/12 queda intacto)
+      if (!state.currentMonth) {
+        await setDoc(doc(db, "club", "main"), {
+          currentMonth: thisMonth,
+          lastResetDate: todayKey
+        }, { merge: true });
+        return;
+      }
+
+      // 2) CAMBIO DE MES a partir de 2027-01: reinicia ambos rankings y apaga botones diarios
+      if (state.currentMonth !== thisMonth && thisMonth >= AUTO_MONTH_RESET_FROM) {
+        const resetDays = [
+          { label: "Lunes", attendees: [] },
+          { label: "Miércoles", attendees: [] },
+          { label: "Viernes", attendees: [] }
+        ];
+
+        let newHistory = state.history || [];
+        if (SAVE_PREVIOUS_MONTH_TO_HALL) {
+          const cTop = sortedClub();
+          const mTop = sortedMatch();
+          const record = {
+            monthKey: state.currentMonth,
+            monthLabel: formatMonthLabel(state.currentMonth),
+            matchWinner: mTop[0] ? { name: mTop[0].name, pts: mTop[0].matchPts || 1000, played: mTop[0].played || 0 } : null,
+            clubWinner: cTop[0] ? { name: cTop[0].name, pts: clubPts(cTop[0]), streak: cTop[0].streak || 0 } : null
+          };
+          newHistory = [record, ...newHistory.filter(h => h.monthKey !== state.currentMonth)];
+        }
+
+        await Promise.all(
+          state.players.map(p =>
+            updateDoc(doc(db, "players", p.id), {
+              matchPts: 1000,
+              played: 0,
+              visits: 0,
+              streak: 0,
+              attitude: 0,
+              misses: 0,
+              status: null,
+              todayAtt: false
+            })
+          )
+        );
+
+        await setDoc(doc(db, "club", "main"), {
+          currentMonth: thisMonth,
+          lastResetDate: todayKey,
+          days: resetDays,
+          history: newHistory
+        }, { merge: true });
+
+        toast(SAVE_PREVIOUS_MONTH_TO_HALL
+          ? "🎉 Nuevo mes iniciado y campeones guardados en el Historial."
+          : "🎉 Arrancó 2027: rankings y botones reiniciados (sin contar lo de hoy).");
+        return;
+      }
+
+      // 3) NUEVO DÍA DE ENTRENAMIENTO (Lun / Mié / Vie):
+      // Apaga SOLO los botones diarios, sin tocar los puntos del ranking
+      if ((dayOfWeek === 1 || dayOfWeek === 3 || dayOfWeek === 5) && state.lastResetDate !== todayKey) {
+        const playersWithButtonsOn = state.players.filter(p => p.status !== null || p.todayAtt);
+        if (playersWithButtonsOn.length) {
+          await Promise.all(
+            playersWithButtonsOn.map(p =>
+              updateDoc(doc(db, "players", p.id), {
+                status: null,
+                todayAtt: false
+              })
+            )
+          );
+        }
+        await setDoc(doc(db, "club", "main"), { lastResetDate: todayKey }, { merge: true });
+        toast("🔄 Nuevo entrenamiento: botones diarios reiniciados.");
+      }
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("monthlyHistoryList");
+      if (!el) return;
+      const list = state.history || [];
+      if (!list.length) {
+        el.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); font-weight:700;">Todavía no hay meses cerrados en el Salón de la Fama.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(h => `
+        <div class="admin-box" style="margin-bottom:10px;">
+          <div style="font-weight:900; color:#0f172a; margin-bottom:8px;">📅 ${h.monthLabel}</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.86rem; font-weight:700;">
+            <div>⚔️ Partidos: <strong>${h.matchWinner ? `${h.matchWinner.name} (${h.matchWinner.pts} pts · ${h.matchWinner.played} PJ)` : "—"}</strong></div>
+            <div>👑 Club / Racha: <strong>${h.clubWinner ? `${h.clubWinner.name} (${h.clubWinner.pts} pts · Racha ${h.clubWinner.streak}d)` : "—"}</strong></div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function showWinnerAnimation(winnerName, loserName, delta) {
@@ -850,6 +989,7 @@
       }
 
       renderRhythm();
+      renderHistory();
 
       document.getElementById("matchLeaderboard").innerHTML = mTop.length
         ? mTop.map((p, i) => `<div class="z-row"><strong>#${i + 1} ${p.name}</strong><strong>${p.matchPts} pts (${p.played || 0} PJ)</strong></div>`).join("")
@@ -1056,7 +1196,6 @@
       }
     });
 
-    // ¿Te olvidaste la contraseña?
     document.getElementById("btnForgotPass").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       if (!email) return toast("Escribí tu correo arriba y tocá de nuevo");
@@ -1095,9 +1234,7 @@
           goals: ""
         });
 
-        // Envía correo de verificación/bienvenida de Firebase
         try { await sendEmailVerification(cred.user); } catch {}
-        // Envía correo personalizado de bienvenida desde tu Gmail (si activás EmailJS)
         await sendWelcomeEmail(fn, email);
 
         document.getElementById("registerModal").classList.remove("open");
@@ -1126,14 +1263,19 @@
         const d = snap.data();
         state.coachNote = d.coachNote || "";
         state.nextTourneyGlobal = d.nextTourneyGlobal || "";
+        state.currentMonth = d.currentMonth || "";
+        state.lastResetDate = d.lastResetDate || "";
+        state.history = Array.isArray(d.history) ? d.history : [];
         if (Array.isArray(d.days) && d.days.length === 3) state.days = d.days;
         renderAll();
+        checkAutoResets();
       }
     });
 
     onSnapshot(collection(db, "players"), (snap) => {
       state.players = snap.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
       renderAll();
+      checkAutoResets();
     });
 
     renderAll();

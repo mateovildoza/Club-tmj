@@ -61,7 +61,6 @@
     .pill-purple { background: #ede9fe; color: #5b21b6; }
     .pill-teal { background: #ccfbf1; color: #115e59; }
 
-    /* Tarjetas Mejor del Mes rediseñadas */
     .potm-card {
       position: relative;
       overflow: hidden;
@@ -72,18 +71,13 @@
       box-shadow: 0 18px 38px -10px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255,255,255,0.18);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .potm-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 44px -10px rgba(245, 158, 11, 0.45);
-    }
+    .potm-card:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -10px rgba(245, 158, 11, 0.45); }
     .potm-card.pts {
       background: linear-gradient(135deg, #041630 0%, #0d3b7a 54%, #1e1b4b 100%);
       border-color: rgba(56, 189, 248, 0.75);
       box-shadow: 0 18px 38px -10px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255,255,255,0.18);
     }
-    .potm-card.pts:hover {
-      box-shadow: 0 24px 44px -10px rgba(56, 189, 248, 0.48);
-    }
+    .potm-card.pts:hover { box-shadow: 0 24px 44px -10px rgba(56, 189, 248, 0.48); }
     .potm-card::before {
       content: "";
       position: absolute;
@@ -103,17 +97,8 @@
       animation: potmShine 5s ease-in-out infinite;
       pointer-events: none;
     }
-    @keyframes potmShine {
-      0%, 70% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-    .potm-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
+    @keyframes potmShine { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .potm-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
     .potm-badge {
       font-size: 0.7rem;
       font-weight: 900;
@@ -125,28 +110,10 @@
       color: #fde68a;
       border: 1px solid rgba(251, 191, 36, 0.5);
     }
-    .potm-card.pts .potm-badge {
-      background: rgba(56, 189, 248, 0.2);
-      color: #bae6fd;
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-    .potm-icon {
-      font-size: 2.2rem;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
-      animation: floatIcon 2.8s ease-in-out infinite;
-    }
-    @keyframes floatIcon {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
-    }
-    .potm-name {
-      font-size: 1.85rem;
-      font-weight: 900;
-      margin-top: 12px;
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
-    }
+    .potm-card.pts .potm-badge { background: rgba(56, 189, 248, 0.2); color: #bae6fd; border-color: rgba(56, 189, 248, 0.55); }
+    .potm-icon { font-size: 2.2rem; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45)); animation: floatIcon 2.8s ease-in-out infinite; }
+    @keyframes floatIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .potm-name { font-size: 1.85rem; font-weight: 900; margin-top: 12px; position: relative; z-index: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.35); }
     .potm-stat {
       display: inline-flex;
       align-items: center;
@@ -211,10 +178,43 @@
     @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr auto 1fr; align-items: center; } }
     .player-auth { background: rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; text-align: center; }
     .player-auth select, .player-auth input { width: 100%; margin-top: 8px; padding: 9px; border-radius: 10px; border: none; font-weight: 800; text-align: center; }
-    .winner-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-    .btn-win { border: none; padding: 13px; border-radius: 14px; font-weight: 900; cursor: pointer; background: #10b981; color: #fff; }
-    .btn-win.p2 { background: #f59e0b; color: #422006; }
-    .btn-win:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-validate {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-validate:disabled { opacity: 0.6; cursor: not-allowed; }
+    .winner-stage {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .winner-stage.ready { display: block; }
+    .winner-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .winner-box {
+      border: 2px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .winner-box:hover { transform: translateY(-2px); border-color: #fde047; }
+    .winner-box.p1 { border-color: rgba(16, 185, 129, 0.7); }
+    .winner-box.p2 { border-color: rgba(245, 158, 11, 0.75); }
+    .winner-box-title { font-size: 0.75rem; font-weight: 900; text-transform: uppercase; opacity: 0.85; }
+    .winner-box-name { font-size: 1.15rem; font-weight: 900; margin-top: 6px; }
+    .winner-box:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; font-weight: 800; color: #1e293b; margin-bottom: 5px; }
@@ -222,17 +222,7 @@
     .btn-primary { border: none; background: #2563eb; color: #fff; padding: 11px 18px; border-radius: 12px; font-weight: 800; cursor: pointer; }
     .btn-orange-full { width: 100%; border: none; background: #ff5a1f; color: #fff; padding: 13px 18px; border-radius: 12px; font-size: 0.98rem; font-weight: 900; cursor: pointer; }
     .btn-secondary { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 10px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; }
-    .forgot-link {
-      display: block;
-      margin: 12px auto 0;
-      border: none;
-      background: transparent;
-      color: #2563eb;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: underline;
-    }
+    .forgot-link { display: block; margin: 12px auto 0; border: none; background: transparent; color: #2563eb; font-size: 0.84rem; font-weight: 800; cursor: pointer; text-decoration: underline; }
     .privacy-note { background: #f8fafc; border-radius: 12px; padding: 10px 12px; font-size: 0.78rem; color: #64748b; line-height: 1.45; margin-bottom: 12px; }
     .check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.8rem; color: #334155; font-weight: 700; margin-bottom: 14px; cursor: pointer; }
     .check-row input { width: auto; margin-top: 2px; }
@@ -245,18 +235,7 @@
     .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px); background: #071426; color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; opacity: 0; transition: all 0.25s ease; z-index: 300; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Animación de ganador */
-    .winner-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 16, 34, 0.88);
-      backdrop-filter: blur(6px);
-      display: none;
-      place-items: center;
-      z-index: 500;
-      overflow: hidden;
-      padding: 20px;
-    }
+    .winner-overlay { position: fixed; inset: 0; background: rgba(4, 16, 34, 0.88); backdrop-filter: blur(6px); display: none; place-items: center; z-index: 500; overflow: hidden; padding: 20px; }
     .winner-overlay.open { display: grid; animation: fadeInOverlay 0.25s ease-out; }
     .winner-card {
       background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 60%, #0f172a 100%);
@@ -276,48 +255,14 @@
     .winner-trophy { font-size: 4.5rem; display: inline-block; animation: trophyBounce 1s ease infinite; }
     .winner-title { font-size: 0.85rem; font-weight: 900; letter-spacing: 0.14em; color: #fde047; text-transform: uppercase; margin-top: 8px; }
     .winner-name { font-size: 2rem; font-weight: 900; margin-top: 6px; line-height: 1.15; }
-    .winner-delta {
-      display: inline-block;
-      margin-top: 14px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1.5px solid #34d399;
-      color: #6ee7b7;
-      font-weight: 900;
-      font-size: 1.05rem;
-      padding: 6px 16px;
-      border-radius: 999px;
-    }
+    .winner-delta { display: inline-block; margin-top: 14px; background: rgba(16, 185, 129, 0.2); border: 1.5px solid #34d399; color: #6ee7b7; font-weight: 900; font-size: 1.05rem; padding: 6px 16px; border-radius: 999px; }
     .winner-sub { font-size: 0.84rem; color: #cbd5e1; margin-top: 10px; font-weight: 600; }
-    .winner-close {
-      margin-top: 22px;
-      border: none;
-      background: #fde047;
-      color: #0f172a;
-      padding: 12px 28px;
-      border-radius: 12px;
-      font-weight: 900;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .confetti-piece {
-      position: fixed;
-      top: -20px;
-      width: 10px;
-      height: 16px;
-      border-radius: 3px;
-      opacity: 0.95;
-      z-index: 1;
-      animation: confettiFall linear forwards;
-    }
+    .winner-close { margin-top: 22px; border: none; background: #fde047; color: #0f172a; padding: 12px 28px; border-radius: 12px; font-weight: 900; font-size: 0.95rem; cursor: pointer; }
+    .confetti-piece { position: fixed; top: -20px; width: 10px; height: 16px; border-radius: 3px; opacity: 0.95; z-index: 1; animation: confettiFall linear forwards; }
     @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
     @keyframes popInWinner { to { transform: scale(1); } }
-    @keyframes trophyBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-10px) scale(1.08); }
-    }
-    @keyframes confettiFall {
-      to { transform: translateY(108vh) rotate(720deg); opacity: 0.85; }
-    }
+    @keyframes trophyBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-10px) scale(1.08); } }
+    @keyframes confettiFall { to { transform: translateY(108vh) rotate(720deg); opacity: 0.85; } }
   </style>
 </head>
 <body>
@@ -422,6 +367,17 @@
           <div class="rhythm-bars" id="rhythmBars"></div>
           <div class="attendees-panel" id="attendeesPanel"></div>
         </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>📜 Historial · Mejores de cada Mes</h3>
+              <div style="font-size:0.8rem; color:var(--muted); font-weight:700;">Salón de la Fama mensual del club</div>
+            </div>
+            <span class="pill pill-amber">Salón de la Fama</span>
+          </div>
+          <div id="monthlyHistoryList"></div>
+        </div>
       </div>
     </section>
 
@@ -453,7 +409,7 @@
     <section class="view" id="view-jugar">
       <div class="match-box">
         <strong style="font-size:1.08rem;">🏓 Cargar Partido</strong>
-        <p style="font-size:0.78rem; color:#93c5fd; margin-top:4px; font-weight:600;">Ambos jugadores deben ingresar la contraseña de su cuenta para validar el resultado.</p>
+        <p style="font-size:0.78rem; color:#93c5fd; margin-top:4px; font-weight:600;">1) Elegí los jugadores y validá ambas contraseñas. 2) Recién ahí se habilitan los cuadros para elegir al ganador.</p>
         <div class="match-grid" style="margin-top:14px;">
           <div class="player-auth">
             <div style="font-size:0.72rem; color:#93c5fd; font-weight:800;">JUGADOR 1</div>
@@ -468,9 +424,22 @@
           </div>
         </div>
         <div id="matchPreview" style="margin-top:12px; font-size:0.84rem; font-weight:800; color:#bae6fd; text-align:center;"></div>
-        <div class="winner-btns">
-          <button class="btn-win" id="winP1">🏆 Ganó Jugador 1</button>
-          <button class="btn-win p2" id="winP2">🏆 Ganó Jugador 2</button>
+        <button class="btn-validate" id="btnValidateMatch">🔐 Validar contraseñas para iniciar partido</button>
+
+        <div class="winner-stage" id="winnerStage">
+          <div style="text-align:center; font-size:0.84rem; font-weight:800; color:#fde047; margin-bottom:10px;">
+            ✅ Contraseñas validadas · Elegí quién ganó:
+          </div>
+          <div class="winner-cards">
+            <button class="winner-box p1" id="winP1">
+              <div class="winner-box-title">🏆 Cuadro Jugador 1</div>
+              <div class="winner-box-name" id="winP1Name">Jugador 1</div>
+            </button>
+            <button class="winner-box p2" id="winP2">
+              <div class="winner-box-title">🏆 Cuadro Jugador 2</div>
+              <div class="winner-box-name" id="winP2Name">Jugador 2</div>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -506,7 +475,6 @@
     </section>
   </main>
 
-  <!-- MODALES -->
   <div class="modal-bg" id="loginModal">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
@@ -562,7 +530,6 @@
     </div>
   </div>
 
-  <!-- ANIMACIÓN GANADOR -->
   <div class="winner-overlay" id="winnerOverlay">
     <div class="winner-card">
       <div class="winner-trophy">🏆</div>
@@ -607,16 +574,18 @@
 
     const ADMIN_UIDS = [
       "l1LeWz8gKQV4tX0Ty70Rcs0Xxc72"
+      // Pegá acá el UID del segundo admin entre comillas
     ];
 
-    // OPCIONAL: Si querés enviar mails de bienvenida personalizados desde tu Gmail usando EmailJS
-    // Creá cuenta gratis en emailjs.com y completá estos 3 datos:
     const EMAILJS_CONFIG = {
       enabled: false,
       serviceId: "TU_SERVICE_ID",
       templateId: "TU_TEMPLATE_ID",
       publicKey: "TU_PUBLIC_KEY"
     };
+
+    const AUTO_MONTH_RESET_FROM = "2027-01";
+    const SAVE_PREVIOUS_MONTH_TO_HALL = false;
 
     const PTS_BRACKETS = [
       { label: "750 o más", min: 750, highWin: 1, lowWin: 28 },
@@ -641,6 +610,9 @@
       selectedDayIdx: 0,
       nextTourneyGlobal: "",
       coachNote: "",
+      currentMonth: "",
+      lastResetDate: "",
+      history: [],
       days: [
         { label: "Lunes", attendees: [] },
         { label: "Miércoles", attendees: [] },
@@ -650,6 +622,7 @@
     };
 
     let editingProfileId = null;
+    let validatedMatchPair = null; // { p1Id, p2Id }
 
     function isAdmin() {
       return Boolean(state.authUser && ADMIN_UIDS.includes(state.authUser.uid));
@@ -663,6 +636,21 @@
       el._t = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
+    function getMonthKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function getDateKey(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatMonthLabel(monthKey) {
+      const [y, m] = (monthKey || "").split("-");
+      const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      const idx = Number(m) - 1;
+      return meses[idx] ? `${meses[idx]} ${y}` : monthKey;
+    }
+
     async function sendWelcomeEmail(name, email) {
       if (!EMAILJS_CONFIG.enabled) return;
       try {
@@ -673,11 +661,7 @@
             service_id: EMAILJS_CONFIG.serviceId,
             template_id: EMAILJS_CONFIG.templateId,
             user_id: EMAILJS_CONFIG.publicKey,
-            template_params: {
-              to_name: name,
-              to_email: email,
-              club_name: "Club Tenis de Mesa"
-            }
+            template_params: { to_name: name, to_email: email, club_name: "Club Tenis de Mesa" }
           })
         });
       } catch (err) {
@@ -721,11 +705,79 @@
       if (!isAdmin()) return;
       const idx = getPracticeDayIdx();
       const days = state.days.map((d, i) =>
-        i === idx
-          ? { ...d, attendees: state.players.filter(p => p.status === "present").map(p => p.name) }
-          : d
+        i === idx ? { ...d, attendees: state.players.filter(p => p.status === "present").map(p => p.name) } : d
       );
       await setDoc(doc(db, "club", "main"), { days }, { merge: true });
+    }
+
+    async function checkAutoResets() {
+      if (!isAdmin() || !state.players.length) return;
+      const now = new Date();
+      const thisMonth = getMonthKey(now);
+      const todayKey = getDateKey(now);
+      const dayOfWeek = now.getDay();
+
+      if (!state.currentMonth) {
+        await setDoc(doc(db, "club", "main"), { currentMonth: thisMonth, lastResetDate: todayKey }, { merge: true });
+        return;
+      }
+
+      if (state.currentMonth !== thisMonth && thisMonth >= AUTO_MONTH_RESET_FROM) {
+        const resetDays = [
+          { label: "Lunes", attendees: [] },
+          { label: "Miércoles", attendees: [] },
+          { label: "Viernes", attendees: [] }
+        ];
+        let newHistory = state.history || [];
+        if (SAVE_PREVIOUS_MONTH_TO_HALL) {
+          const cTop = sortedClub(), mTop = sortedMatch();
+          const record = {
+            monthKey: state.currentMonth,
+            monthLabel: formatMonthLabel(state.currentMonth),
+            matchWinner: mTop[0] ? { name: mTop[0].name, pts: mTop[0].matchPts || 1000, played: mTop[0].played || 0 } : null,
+            clubWinner: cTop[0] ? { name: cTop[0].name, pts: clubPts(cTop[0]), streak: cTop[0].streak || 0 } : null
+          };
+          newHistory = [record, ...newHistory.filter(h => h.monthKey !== state.currentMonth)];
+        }
+        await Promise.all(
+          state.players.map(p => updateDoc(doc(db, "players", p.id), {
+            matchPts: 1000, played: 0, visits: 0, streak: 0, attitude: 0, misses: 0, status: null, todayAtt: false
+          }))
+        );
+        await setDoc(doc(db, "club", "main"), {
+          currentMonth: thisMonth, lastResetDate: todayKey, days: resetDays, history: newHistory
+        }, { merge: true });
+        toast("🎉 Nuevo mes iniciado.");
+        return;
+      }
+
+      if ((dayOfWeek === 1 || dayOfWeek === 3 || dayOfWeek === 5) && state.lastResetDate !== todayKey) {
+        const playersWithButtonsOn = state.players.filter(p => p.status !== null || p.todayAtt);
+        if (playersWithButtonsOn.length) {
+          await Promise.all(playersWithButtonsOn.map(p => updateDoc(doc(db, "players", p.id), { status: null, todayAtt: false })));
+        }
+        await setDoc(doc(db, "club", "main"), { lastResetDate: todayKey }, { merge: true });
+        toast("🔄 Nuevo entrenamiento: botones diarios reiniciados.");
+      }
+    }
+
+    function renderHistory() {
+      const el = document.getElementById("monthlyHistoryList");
+      if (!el) return;
+      const list = state.history || [];
+      if (!list.length) {
+        el.innerHTML = `<div style="font-size:0.84rem; color:var(--muted); font-weight:700;">Todavía no hay meses cerrados en el Salón de la Fama.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(h => `
+        <div class="admin-box" style="margin-bottom:10px;">
+          <div style="font-weight:900; color:#0f172a; margin-bottom:8px;">📅 ${h.monthLabel}</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.86rem; font-weight:700;">
+            <div>⚔️ Partidos: <strong>${h.matchWinner ? `${h.matchWinner.name} (${h.matchWinner.pts} pts · ${h.matchWinner.played} PJ)` : "—"}</strong></div>
+            <div>👑 Club / Racha: <strong>${h.clubWinner ? `${h.clubWinner.name} (${h.clubWinner.pts} pts · Racha ${h.clubWinner.streak}d)` : "—"}</strong></div>
+          </div>
+        </div>
+      `).join("");
     }
 
     function showWinnerAnimation(winnerName, loserName, delta) {
@@ -734,7 +786,6 @@
       document.getElementById("winnerOverlayDelta").textContent = `+${delta} pts`;
       document.getElementById("winnerOverlaySub").textContent = `Venció a ${loserName} (-${delta} pts)`;
       overlay.querySelectorAll(".confetti-piece").forEach(el => el.remove());
-
       const colors = ["#fde047", "#ff5a1f", "#38bdf8", "#34d399", "#f472b6", "#ffffff"];
       for (let i = 0; i < 42; i++) {
         const piece = document.createElement("div");
@@ -745,7 +796,6 @@
         piece.style.animationDelay = `${Math.random() * 0.4}s`;
         overlay.appendChild(piece);
       }
-
       overlay.classList.add("open");
     }
 
@@ -758,7 +808,6 @@
       const currentPlayer = state.authUser
         ? state.players.find(p => p.id === state.authUser.uid || p.email === state.authUser.email)
         : null;
-
       if (state.authUser) {
         const displayName = currentPlayer?.name || state.authUser.email;
         bar.innerHTML = `<span class="auth-greet">Hola, <strong>${displayName}</strong></span><button class="btn-auth-dark" id="btnLogout">Cerrar Sesión</button>`;
@@ -785,10 +834,7 @@
         return `<button class="r-col ${i === selIdx ? "active" : ""}" data-didx="${i}"><span class="r-val">${count}</span><div class="r-bar" style="height:${pct}%"></div><span class="r-lbl">${d.label}</span></button>`;
       }).join("");
       barsEl.querySelectorAll(".r-col").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.selectedDayIdx = Number(btn.dataset.didx);
-          renderRhythm();
-        });
+        btn.addEventListener("click", () => { state.selectedDayIdx = Number(btn.dataset.didx); renderRhythm(); });
       });
       const activeDay = days[selIdx];
       document.getElementById("attendeesPanel").innerHTML = `
@@ -800,14 +846,9 @@
     function renderAll() {
       const adminBtn = document.getElementById("adminNavBtn");
       adminBtn.classList.toggle("hidden-admin", !isAdmin());
-      if (!isAdmin() && document.getElementById("view-admin").classList.contains("active")) {
-        switchView("club");
-      }
+      if (!isAdmin() && document.getElementById("view-admin").classList.contains("active")) switchView("club");
 
-      const user = state.authUser
-        ? state.players.find(p => p.id === state.authUser.uid || p.email === state.authUser.email)
-        : null;
-
+      const user = state.authUser ? state.players.find(p => p.id === state.authUser.uid || p.email === state.authUser.email) : null;
       renderAuthBar();
 
       document.getElementById("adminCountBadge").textContent = `${state.players.length} Jugadores`;
@@ -850,6 +891,7 @@
       }
 
       renderRhythm();
+      renderHistory();
 
       document.getElementById("matchLeaderboard").innerHTML = mTop.length
         ? mTop.map((p, i) => `<div class="z-row"><strong>#${i + 1} ${p.name}</strong><strong>${p.matchPts} pts (${p.played || 0} PJ)</strong></div>`).join("")
@@ -918,13 +960,19 @@
         : "Conectado a Firebase · Lun · Mié · Vie";
     }
 
+    function resetWinnerStage() {
+      validatedMatchPair = null;
+      document.getElementById("winnerStage").classList.remove("ready");
+    }
+
     function updateMatchPreview() {
       const p1 = state.players.find(p => p.id === document.getElementById("mP1").value);
       const p2 = state.players.find(p => p.id === document.getElementById("mP2").value);
+      if (validatedMatchPair && (!p1 || !p2 || p1.id !== validatedMatchPair.p1Id || p2.id !== validatedMatchPair.p2Id)) {
+        resetWinnerStage();
+      }
       if (!p1 || !p2 || p1.id === p2.id) {
-        document.getElementById("matchPreview").textContent = state.players.length < 2
-          ? "Necesitás al menos 2 jugadores registrados"
-          : "Elegí 2 jugadores distintos";
+        document.getElementById("matchPreview").textContent = state.players.length < 2 ? "Necesitás al menos 2 jugadores registrados" : "Elegí 2 jugadores distintos";
         return;
       }
       const d1 = getMatchDelta(p1.matchPts, p2.matchPts), d2 = getMatchDelta(p2.matchPts, p1.matchPts);
@@ -935,76 +983,74 @@
       if (!email || !password) return false;
       const res = await fetch(
         `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_CONFIG.apiKey}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            email,
-            password,
-            returnSecureToken: true
-          })
-        }
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password, returnSecureToken: true }) }
       );
       return res.ok;
     }
 
-    async function registerMatch(winnerIsP1) {
+    async function validateMatchPasswords() {
       if (!state.authUser) return toast("Iniciá sesión para cargar un partido");
-
-      const m1 = document.getElementById("mP1");
-      const m2 = document.getElementById("mP2");
-      const passEl1 = document.getElementById("mPass1");
-      const passEl2 = document.getElementById("mPass2");
-
+      const m1 = document.getElementById("mP1"), m2 = document.getElementById("mP2");
+      const pass1 = document.getElementById("mPass1").value;
+      const pass2 = document.getElementById("mPass2").value;
       const p1 = state.players.find(p => p.id === m1.value);
       const p2 = state.players.find(p => p.id === m2.value);
-      const pass1 = passEl1.value;
-      const pass2 = passEl2.value;
 
       if (!p1 || !p2 || p1.id === p2.id) return toast("Elegí 2 jugadores distintos");
       if (!pass1 || !pass2) return toast("Ingresá la contraseña de ambos jugadores");
 
-      const winBtn = document.getElementById("winP1");
-      const loseBtn = document.getElementById("winP2");
-      winBtn.disabled = true;
-      loseBtn.disabled = true;
-
+      const btn = document.getElementById("btnValidateMatch");
+      btn.disabled = true;
       try {
         const [ok1, ok2] = await Promise.all([
           verifyPlayerPassword(p1.email, pass1),
           verifyPlayerPassword(p2.email, pass2)
         ]);
-
         if (!ok1 || !ok2) {
+          resetWinnerStage();
           toast("Contraseña incorrecta en Jugador 1 o Jugador 2");
           return;
         }
-
-        const win = winnerIsP1 ? p1 : p2;
-        const lose = winnerIsP1 ? p2 : p1;
-        const delta = getMatchDelta(win.matchPts, lose.matchPts);
-
-        await updateDoc(doc(db, "players", win.id), {
-          matchPts: win.matchPts + delta,
-          played: (win.played || 0) + 1
-        });
-        await updateDoc(doc(db, "players", lose.id), {
-          matchPts: Math.max(0, lose.matchPts - delta),
-          played: (lose.played || 0) + 1
-        });
-
-        m1.value = "";
-        m2.value = "";
-        passEl1.value = "";
-        passEl2.value = "";
-        updateMatchPreview();
-
-        showWinnerAnimation(win.name, lose.name, delta);
+        validatedMatchPair = { p1Id: p1.id, p2Id: p2.id };
+        document.getElementById("winP1Name").textContent = p1.name;
+        document.getElementById("winP2Name").textContent = p2.name;
+        document.getElementById("winnerStage").classList.add("ready");
+        toast("Contraseñas validadas. Elegí al ganador.");
       } catch (err) {
+        resetWinnerStage();
         toast("Error al validar las contraseñas");
       } finally {
-        winBtn.disabled = false;
-        loseBtn.disabled = false;
+        btn.disabled = false;
+      }
+    }
+
+    async function registerMatch(winnerIsP1) {
+      if (!state.authUser) return toast("Iniciá sesión para cargar un partido");
+      const m1 = document.getElementById("mP1"), m2 = document.getElementById("mP2");
+      const p1 = state.players.find(p => p.id === m1.value), p2 = state.players.find(p => p.id === m2.value);
+      if (!p1 || !p2 || p1.id === p2.id) return toast("Elegí 2 jugadores distintos");
+      if (!validatedMatchPair || validatedMatchPair.p1Id !== p1.id || validatedMatchPair.p2Id !== p2.id) {
+        return toast("Primero validá las contraseñas de ambos jugadores");
+      }
+
+      const winBtn = document.getElementById("winP1"), loseBtn = document.getElementById("winP2");
+      winBtn.disabled = true; loseBtn.disabled = true;
+      try {
+        const win = winnerIsP1 ? p1 : p2, lose = winnerIsP1 ? p2 : p1;
+        const delta = getMatchDelta(win.matchPts, lose.matchPts);
+        await updateDoc(doc(db, "players", win.id), { matchPts: win.matchPts + delta, played: (win.played || 0) + 1 });
+        await updateDoc(doc(db, "players", lose.id), { matchPts: Math.max(0, lose.matchPts - delta), played: (lose.played || 0) + 1 });
+
+        m1.value = ""; m2.value = "";
+        document.getElementById("mPass1").value = "";
+        document.getElementById("mPass2").value = "";
+        resetWinnerStage();
+        updateMatchPreview();
+        showWinnerAnimation(win.name, lose.name, delta);
+      } catch (err) {
+        toast("Error al registrar el partido");
+      } finally {
+        winBtn.disabled = false; loseBtn.disabled = false;
       }
     }
 
@@ -1023,12 +1069,10 @@
       await saveClubMeta({ coachNote: document.getElementById("adminCoachNote").value.trim() });
       toast("Nota guardada");
     });
-
     document.getElementById("saveTourneyName").addEventListener("click", async () => {
       await saveClubMeta({ nextTourneyGlobal: document.getElementById("adminNextTourney").value.trim() });
       toast("Torneo guardado");
     });
-
     document.getElementById("saveProf").addEventListener("click", async () => {
       const p = state.players.find(x => x.id === editingProfileId);
       if (!p) return;
@@ -1047,93 +1091,63 @@
     document.getElementById("btnLogin").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPass").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        document.getElementById("loginModal").classList.remove("open");
-        toast("Sesión iniciada");
-      } catch (err) {
-        toast("Error al iniciar sesión");
-      }
+      try { await signInWithEmailAndPassword(auth, email, pass); document.getElementById("loginModal").classList.remove("open"); toast("Sesión iniciada"); }
+      catch (err) { toast("Error al iniciar sesión"); }
     });
 
-    // ¿Te olvidaste la contraseña?
     document.getElementById("btnForgotPass").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       if (!email) return toast("Escribí tu correo arriba y tocá de nuevo");
-      try {
-        await sendPasswordResetEmail(auth, email);
-        toast("📩 Te enviamos un mail para restablecer tu contraseña (revisá spam)");
-      } catch (err) {
-        toast("No se pudo enviar el mail (verificá el correo)");
-      }
+      try { await sendPasswordResetEmail(auth, email); toast("📩 Te enviamos un mail para restablecer tu contraseña (revisá spam)"); }
+      catch (err) { toast("No se pudo enviar el mail (verificá el correo)"); }
     });
 
     document.getElementById("btnRegister").addEventListener("click", async () => {
-      const fn = document.getElementById("regFirstName").value.trim();
-      const ln = document.getElementById("regLastName").value.trim();
-      const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const pass = document.getElementById("regPass").value;
+      const fn = document.getElementById("regFirstName").value.trim(), ln = document.getElementById("regLastName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase(), pass = document.getElementById("regPass").value;
       const category = document.getElementById("regCategory").value;
       if (!fn || !ln || !email || pass.length < 6) return toast("Completá todos los campos (clave 6+ chars)");
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         const uid = cred.user.uid;
         await setDoc(doc(db, "players", uid), {
-          id: uid,
-          name: `${fn} ${ln}`,
-          email,
-          category,
-          matchPts: 1000,
-          played: 0,
-          visits: 0,
-          streak: 0,
-          attitude: 0,
-          misses: 0,
-          status: null,
-          todayAtt: false,
-          goesTourney: false,
-          goals: ""
+          id: uid, name: `${fn} ${ln}`, email, category, matchPts: 1000, played: 0,
+          visits: 0, streak: 0, attitude: 0, misses: 0, status: null, todayAtt: false, goesTourney: false, goals: ""
         });
-
-        // Envía correo de verificación/bienvenida de Firebase
         try { await sendEmailVerification(cred.user); } catch {}
-        // Envía correo personalizado de bienvenida desde tu Gmail (si activás EmailJS)
         await sendWelcomeEmail(fn, email);
-
         document.getElementById("registerModal").classList.remove("open");
         toast(`¡Bienvenido, ${fn}! Revisá tu correo 📩`);
-      } catch (err) {
-        toast("No se pudo registrar (revisá correo/clave)");
-      }
+      } catch (err) { toast("No se pudo registrar (revisá correo/clave)"); }
     });
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
-    });
-
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.view)));
     document.getElementById("mP1").addEventListener("change", updateMatchPreview);
     document.getElementById("mP2").addEventListener("change", updateMatchPreview);
+    document.getElementById("mPass1").addEventListener("input", resetWinnerStage);
+    document.getElementById("mPass2").addEventListener("input", resetWinnerStage);
+    document.getElementById("btnValidateMatch").addEventListener("click", validateMatchPasswords);
     document.getElementById("winP1").addEventListener("click", () => registerMatch(true));
     document.getElementById("winP2").addEventListener("click", () => registerMatch(false));
 
-    onAuthStateChanged(auth, (user) => {
-      state.authUser = user;
-      renderAll();
-    });
-
+    onAuthStateChanged(auth, (user) => { state.authUser = user; renderAll(); });
     onSnapshot(doc(db, "club", "main"), (snap) => {
       if (snap.exists()) {
         const d = snap.data();
         state.coachNote = d.coachNote || "";
         state.nextTourneyGlobal = d.nextTourneyGlobal || "";
+        state.currentMonth = d.currentMonth || "";
+        state.lastResetDate = d.lastResetDate || "";
+        state.history = Array.isArray(d.history) ? d.history : [];
         if (Array.isArray(d.days) && d.days.length === 3) state.days = d.days;
         renderAll();
+        checkAutoResets();
       }
     });
-
     onSnapshot(collection(db, "players"), (snap) => {
       state.players = snap.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
       renderAll();
+      checkAutoResets();
     });
 
     renderAll();
